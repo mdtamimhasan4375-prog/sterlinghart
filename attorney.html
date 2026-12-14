@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Attorney Profile — Sterling &amp; Hart</title><meta name="description" content="Attorney biography, credentials, practice areas, client reviews and direct consultation booking."><link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚖️</text></svg>"></head><body>
+<header class="site"><div class="topbar"><div class="wrap"><span>📞 Dhaka +880 2-5566 1200 · London +44 20 7946 0821 · Sun–Thu 9:00–18:00</span><a href="consultation.html">Book a consultation →</a></div></div>
+<div class="wrap nav"><a class="logo" href="index.html"><span class="mark">S&amp;H</span><span style="color:inherit">Sterling <span>&amp; Hart</span><small>Attorneys at Law</small></span></a>
+<nav id="mainNav"><a href="index.html" class="">Home</a><a href="practice.html" class="">Practice Areas</a><a href="attorneys.html" class="active">Attorneys</a><a href="results.html" class="">Results</a><a href="insights.html" class="">Insights</a><a href="about.html" class="">About</a></nav><div class="sp"></div>
+<button class="iconbtn" id="themeBtn" aria-label="Toggle theme">🌙</button>
+<span id="authArea"></span><a class="btn small" href="consultation.html">Book consultation</a>
+<button class="iconbtn burger" id="burger" aria-label="Menu">☰</button></div></header>
+<div id="detail"></div>
+<section style="padding-top:0"><div class="wrap"><div class="sec-head"><div><span class="eyebrow">Colleagues</span><h2>More attorneys in this area</h2></div></div>
+<div class="grid4" id="related"></div></div></section>
+<footer class="site"><div class="wrap"><div class="fgrid">
+<div><a class="logo" href="index.html"><span class="mark">S&amp;H</span><span>Sterling <span>&amp; Hart</span><small>Attorneys at Law</small></span></a>
+<p style="margin-top:14px">A full-service law firm advising families, founders and companies from Dhaka, Chattogram and London since 1998 — clear fees, plain language, meticulous preparation.</p>
+<form class="news"><input type="email" placeholder="Email for our monthly legal briefing" aria-label="Email"><button class="btn small" type="submit">Subscribe</button></form></div>
+<div><h4>Practice areas</h4><a href="practice.html?cat=Business">Corporate &amp; commercial</a><a href="practice.html?cat=Personal">Family, property &amp; visas</a><a href="practice.html?cat=Disputes">Litigation &amp; claims</a><a href="fees.html">Fees &amp; estimator</a><a href="results.html">Case results</a></div>
+<div><h4>The firm</h4><a href="about.html">About us</a><a href="attorneys.html">Our attorneys</a><a href="insights.html">Legal insights</a><a href="contact.html">Contact &amp; offices</a><a href="faq.html">FAQ</a></div>
+<div><h4>Client area</h4><a href="dashboard.html">My dashboard</a><a href="consultation.html">Book a consultation</a><a href="login.html">Log in</a><a href="signup.html">Create account</a><a href="forgot.html">Reset password</a></div>
+</div><div class="fbottom"><span>© 2026 Sterling &amp; Hart LLP · Gulshan Avenue, Dhaka · Agrabad, Chattogram · Chancery Lane, London</span><span>Attorney advertising. Prior results do not guarantee a similar outcome.</span></div></div></footer>
+<script src="data.js"></script><script src="app.js"></script>
+<script>
+var id=new URLSearchParams(location.search).get("id")||"amara-osei";
+var a=SH.attorney(id)||SH_ATTORNEYS[0];
+document.title=a.name+" — Sterling & Hart";
+var saved=SH.saved().indexOf("attorney:"+a.id)>=0;
+var areas=a.areas.map(function(pid){var p=SH.practice(pid);
+return '<a class="pill brass" href="practice-detail.html?id='+pid+'">'+(p?p.name:pid)+'</a>'}).join(" ");
+document.getElementById("detail").innerHTML=
+'<div class="pagehead"><div class="wrap"><p class="crumb"><a href="index.html">Home</a> / <a href="attorneys.html">Attorneys</a> / '+a.name+'</p>'+
+'<span class="eyebrow">'+a.role+'</span><h1>'+a.name+'</h1><p class="sub">'+a.office+' · '+a.exp+' years in practice · Speaks '+a.langs.join(", ")+'</p></div></div>'+
+'<section><div class="wrap split" style="align-items:start"><div>'+
+'<img class="round" style="min-height:420px;object-position:top" src="'+a.img+'" alt="'+a.name+'">'+
+'<div class="panel" style="margin-top:20px"><h3 style="margin-bottom:12px">Credentials</h3>'+
+'<div class="sumrow"><span>Education</span><b style="text-align:right">'+a.edu+'</b></div>'+
+'<div class="sumrow"><span>Admissions</span><b style="text-align:right">'+a.bar+'</b></div>'+
+'<div class="sumrow"><span>Hourly rate</span><b>'+SH.money(a.fee)+'</b></div>'+
+'<div class="sumrow"><span>Client rating</span><b>'+a.rating.toFixed(1)+' · '+a.reviews+' reviews</b></div></div></div>'+
+'<div><span class="eyebrow">About '+a.name.split(" ")[0]+'</span>'+
+'<h2 style="font-size:2rem;margin:12px 0">'+a.role+'</h2>'+
+'<p class="lead" style="font-size:1.05rem">'+a.bio+'</p>'+
+'<div style="display:flex;gap:9px;flex-wrap:wrap;margin:22px 0">'+areas+'</div>'+
+'<div class="notice">🏆 <b>Recent highlight:</b> '+a.wins+'</div>'+
+'<h3 style="margin:28px 0 12px">What clients say</h3>'+
+'<div class="testi" style="margin-bottom:14px"><span class="rating">★★★★★</span><p>"Explained every option in plain language, gave a written estimate, and then did exactly what the estimate said. Rare and wonderful."</p><b>Verified client</b> <small style="color:var(--muted)">· '+(SH.practice(a.areas[0])?SH.practice(a.areas[0]).name:"")+' matter</small></div>'+
+'<div class="testi"><span class="rating">★★★★★</span><p>"Returned calls the same day, every time. I always knew what stage my matter was at and what happened next."</p><b>Verified client</b> <small style="color:var(--muted)">· '+a.office+'</small></div>'+
+'<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px">'+
+'<a class="btn" href="consultation.html?attorney='+a.id+'">Book a consultation with '+a.name.split(" ")[0]+' →</a>'+
+'<button class="btn ghost" id="saveBtn">'+(saved?"♥ Saved":"♡ Save attorney")+'</button></div>'+
+'</div></div></section>';
+document.getElementById("saveBtn").onclick=function(){var on=SH.toggleSave("attorney",a.id,null);
+this.textContent=on?"♥ Saved":"♡ Save attorney"};
+document.getElementById("related").innerHTML=SH_ATTORNEYS.filter(function(x){return x.id!==a.id&&x.areas.some(function(p){return a.areas.indexOf(p)>=0})}).slice(0,4).map(SH.attorneyCard).join("");
+SH.bindSave(document);SH.refreshChrome();
+</script></body></html>

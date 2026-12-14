@@ -1,0 +1,136 @@
+<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Client Dashboard — Sterling &amp; Hart</title><meta name="description" content="Your Sterling & Hart consultations, saved attorneys and articles, enquiries and account settings."><link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚖️</text></svg>"></head><body>
+<header class="site"><div class="topbar"><div class="wrap"><span>📞 Dhaka +880 2-5566 1200 · London +44 20 7946 0821 · Sun–Thu 9:00–18:00</span><a href="consultation.html">Book a consultation →</a></div></div>
+<div class="wrap nav"><a class="logo" href="index.html"><span class="mark">S&amp;H</span><span style="color:inherit">Sterling <span>&amp; Hart</span><small>Attorneys at Law</small></span></a>
+<nav id="mainNav"><a href="index.html" class="">Home</a><a href="practice.html" class="">Practice Areas</a><a href="attorneys.html" class="">Attorneys</a><a href="results.html" class="">Results</a><a href="insights.html" class="">Insights</a><a href="about.html" class="">About</a></nav><div class="sp"></div>
+<button class="iconbtn" id="themeBtn" aria-label="Toggle theme">🌙</button>
+<span id="authArea"></span><a class="btn small" href="consultation.html">Book consultation</a>
+<button class="iconbtn burger" id="burger" aria-label="Menu">☰</button></div></header>
+<div class="pagehead"><div class="wrap"><p class="crumb"><a href="index.html">Home</a> / Client Dashboard</p>
+<span class="eyebrow">Client area</span><h1 id="dashTitle">My dashboard</h1>
+<p class="sub">Your consultations, saved attorneys and articles, enquiries and account settings — all in one place.</p></div></div>
+<section><div class="wrap"><div id="dashBody"></div></div></section>
+<footer class="site"><div class="wrap"><div class="fgrid">
+<div><a class="logo" href="index.html"><span class="mark">S&amp;H</span><span>Sterling <span>&amp; Hart</span><small>Attorneys at Law</small></span></a>
+<p style="margin-top:14px">A full-service law firm advising families, founders and companies from Dhaka, Chattogram and London since 1998 — clear fees, plain language, meticulous preparation.</p>
+<form class="news"><input type="email" placeholder="Email for our monthly legal briefing" aria-label="Email"><button class="btn small" type="submit">Subscribe</button></form></div>
+<div><h4>Practice areas</h4><a href="practice.html?cat=Business">Corporate &amp; commercial</a><a href="practice.html?cat=Personal">Family, property &amp; visas</a><a href="practice.html?cat=Disputes">Litigation &amp; claims</a><a href="fees.html">Fees &amp; estimator</a><a href="results.html">Case results</a></div>
+<div><h4>The firm</h4><a href="about.html">About us</a><a href="attorneys.html">Our attorneys</a><a href="insights.html">Legal insights</a><a href="contact.html">Contact &amp; offices</a><a href="faq.html">FAQ</a></div>
+<div><h4>Client area</h4><a href="dashboard.html">My dashboard</a><a href="consultation.html">Book a consultation</a><a href="login.html">Log in</a><a href="signup.html">Create account</a><a href="forgot.html">Reset password</a></div>
+</div><div class="fbottom"><span>© 2026 Sterling &amp; Hart LLP · Gulshan Avenue, Dhaka · Agrabad, Chattogram · Chancery Lane, London</span><span>Attorney advertising. Prior results do not guarantee a similar outcome.</span></div></div></footer>
+<script src="data.js"></script><script src="app.js"></script>
+<script>
+var u=SH.user();
+var body=document.getElementById("dashBody");
+if(!u){
+document.getElementById("dashTitle").textContent="Client dashboard";
+body.innerHTML='<div class="empty"><div style="font-size:3rem">⚖️</div><h3 style="margin:12px 0">Log in to see your dashboard</h3>'+
+'<p>Your consultations, saved attorneys and enquiries live here. New to Sterling & Hart? Creating an account takes a minute.</p><br>'+
+'<a class="btn" href="login.html">Log in</a> <a class="btn ghost" href="signup.html">Create account</a></div>';
+}else{
+document.getElementById("dashTitle").textContent="Welcome, "+u.name.split(" ")[0];
+var users=SH.store("users")||[];var me=users.filter(function(x){return x.email===u.email})[0]||{};
+function myBookings(){return (SH.store("bookings")||[]).filter(function(b){return b.email===u.email})}
+function render(){
+var bookings=myBookings();
+var upcoming=bookings.filter(function(b){return b.status!=="Cancelled"});
+var saved=SH.saved();
+var msgs=(SH.store("messages")||[]).filter(function(m){return m.email===u.email});
+var spent=upcoming.reduce(function(s,b){return s+b.fee},0);
+body.innerHTML=
+'<div class="dashgrid">'+
+'<div class="dashcard"><b>'+upcoming.length+'</b><span>consultations booked</span></div>'+
+'<div class="dashcard"><b>'+saved.length+'</b><span>saved attorneys, areas & articles</span></div>'+
+'<div class="dashcard"><b>'+msgs.length+'</b><span>enquiries sent</span></div>'+
+'<div class="dashcard"><b>'+SH.money(spent)+'</b><span>consultation fees (credited on instruction)</span></div></div>'+
+'<div class="tabs" id="tabs">'+
+'<button class="chip on" data-tab="bookings">📅 My consultations</button>'+
+'<button class="chip" data-tab="saved">♥ Saved</button>'+
+'<button class="chip" data-tab="messages">✉️ Enquiries</button>'+
+'<button class="chip" data-tab="settings">⚙️ Account settings</button>'+
+'<a class="chip" href="consultation.html" style="display:inline-flex;align-items:center">＋ Book new consultation</a></div>'+
+'<div id="tabBody"></div>';
+SH.$$("#tabs .chip[data-tab]").forEach(function(b){b.onclick=function(){
+SH.$$("#tabs .chip").forEach(function(x){x.classList.remove("on")});b.classList.add("on");
+showTab(b.dataset.tab)}});
+showTab("bookings");
+function showTab(tab){
+var el=document.getElementById("tabBody");
+if(tab==="bookings"){
+if(!bookings.length){el.innerHTML='<div class="empty"><h3>No consultations yet</h3><p>Book your first consultation — 30 minutes, in person, video or phone.</p><br><a class="btn" href="consultation.html">Book a consultation →</a></div>';return}
+el.innerHTML='<div class="panel">'+bookings.map(function(b){
+var cancelled=b.status==="Cancelled";
+return '<div class="listrow"><div style="min-width:240px;flex:1"><b>'+b.practiceName+'</b> with '+b.attorneyName+
+'<br><small style="color:var(--muted)">'+SH.fmtDate(b.date)+' · '+b.time+' · '+b.dur+' min · '+b.meet+' · Ref '+b.ref+'</small>'+
+'<br><small style="color:var(--muted)">“'+b.brief+'”</small></div>'+
+'<span class="badge '+(cancelled?"grey":"warn")+'">'+b.status+'</span>'+
+'<b>'+SH.money(b.fee)+'</b>'+
+(cancelled?"":'<button class="btn ghost small" data-cancel="'+b.ref+'">Cancel</button>')+'</div>'}).join("")+'</div>'+
+'<p style="color:var(--muted);font-size:.9rem;margin-top:12px">Free rescheduling up to 4 hours before your slot — call +880 2-5566 1200 or cancel here and rebook.</p>';
+SH.$$("[data-cancel]",el).forEach(function(btn){btn.onclick=function(){
+var all=SH.store("bookings")||[];
+all.forEach(function(b){if(b.ref===btn.dataset.cancel)b.status="Cancelled"});
+SH.store("bookings",all);SH.toast("Consultation cancelled — fee refunded to your original payment method");
+render()}});
+}
+else if(tab==="saved"){
+if(!saved.length){el.innerHTML='<div class="empty"><h3>Nothing saved yet</h3><p>Tap the ♥ on any attorney, practice area or article to keep it here.</p><br><a class="btn" href="attorneys.html">Browse attorneys</a></div>';return}
+var html="";
+var atts=saved.filter(function(s){return s.indexOf("attorney:")===0}).map(function(s){return SH.attorney(s.slice(9))}).filter(Boolean);
+var pracs=saved.filter(function(s){return s.indexOf("practice:")===0}).map(function(s){return SH.practice(s.slice(9))}).filter(Boolean);
+var arts=saved.filter(function(s){return s.indexOf("insight:")===0}).map(function(s){
+return SH_INSIGHTS.filter(function(i){return i.id===s.slice(8)})[0]}).filter(Boolean);
+if(atts.length)html+='<h3 style="margin:6px 0 16px">Saved attorneys</h3><div class="grid4" style="margin-bottom:30px">'+atts.map(SH.attorneyCard).join("")+'</div>';
+if(pracs.length)html+='<h3 style="margin:6px 0 16px">Saved practice areas</h3><div class="grid3" style="margin-bottom:30px">'+pracs.map(SH.practiceCard).join("")+'</div>';
+if(arts.length)html+='<h3 style="margin:6px 0 16px">Bookmarked insights</h3><div class="grid3">'+arts.map(SH.insightCard).join("")+'</div>';
+el.innerHTML=html;SH.bindSave(el);
+SH.$$("[data-save]",el).forEach(function(b){var old=b.onclick;b.onclick=function(ev){old(ev);setTimeout(render,50)}});
+}
+else if(tab==="messages"){
+if(!msgs.length){el.innerHTML='<div class="empty"><h3>No enquiries yet</h3><p>General questions go through our contact page; advice on your matter starts with a consultation.</p><br><a class="btn" href="contact.html">Contact us</a></div>';return}
+el.innerHTML='<div class="panel">'+msgs.map(function(m){
+return '<div class="listrow"><div style="flex:1;min-width:240px"><b>'+m.topic+'</b> · '+m.office+
+'<br><small style="color:var(--muted)">'+SH.fmtDate(m.created)+' — “'+m.msg+'”</small></div>'+
+'<span class="badge ok">'+m.status+'</span></div>'}).join("")+'</div>';
+}
+else{
+el.innerHTML='<div class="grid2" style="align-items:start">'+
+'<form class="panel" id="profileForm" novalidate><h3 style="margin-bottom:16px">Profile</h3>'+
+'<div class="field"><label>Full name</label><input id="pName" required value="'+(me.name||u.name)+'"><span class="err">Please enter your name</span></div>'+
+'<div class="field"><label>Email</label><input value="'+u.email+'" disabled></div>'+
+'<div class="frow"><div class="field"><label>Phone</label><input id="pPhone" value="'+(me.phone||"")+'"></div>'+
+'<div class="field"><label>City</label><input id="pCity" value="'+(me.city||"")+'"></div></div>'+
+'<button class="btn" type="submit">Save profile</button></form>'+
+'<div class="panel"><h3 style="margin-bottom:16px">Security & session</h3>'+
+'<form id="passForm" novalidate>'+
+'<div class="field"><label>Current password</label><input id="curPass" type="password" required><span class="err">Enter your current password</span></div>'+
+'<div class="field"><label>New password</label><input id="newPass" type="password" required data-min="8"><span class="err">At least 8 characters</span></div>'+
+'<button class="btn navy" type="submit">Change password</button></form>'+
+'<hr style="border:none;border-top:1px solid var(--line);margin:22px 0">'+
+'<p style="color:var(--muted);margin-bottom:14px">Member since '+(me.joined?SH.fmtDate(me.joined):"—")+'</p>'+
+'<button class="btn ghost" id="logoutBtn">Log out</button></div></div>';
+document.getElementById("profileForm").onsubmit=function(e){e.preventDefault();
+if(!SH.validate(this))return;
+var users2=SH.store("users")||[];
+users2.forEach(function(x){if(x.email===u.email){x.name=document.getElementById("pName").value.trim();
+x.phone=document.getElementById("pPhone").value.trim();x.city=document.getElementById("pCity").value.trim();me=x}});
+SH.store("users",users2);
+SH.store("session",{name:me.name,email:u.email});u.name=me.name;
+SH.toast("Profile saved ✓");SH.refreshChrome();render()};
+document.getElementById("passForm").onsubmit=function(e){e.preventDefault();
+if(!SH.validate(this))return;
+if(me.passHash!==SH.hash(u.email+":"+document.getElementById("curPass").value)){
+SH.toast("Current password does not match","error");return}
+var users2=SH.store("users")||[];
+users2.forEach(function(x){if(x.email===u.email)x.passHash=SH.hash(u.email+":"+document.getElementById("newPass").value)});
+SH.store("users",users2);this.reset();SH.toast("Password changed ✓")};
+document.getElementById("logoutBtn").onclick=function(){
+localStorage.removeItem("sh_session");SH.toast("Logged out — see you soon ⚖️");
+setTimeout(function(){location.href="index.html"},700)};
+}
+}
+}
+render();
+}
+</script></body></html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Case Results — Sterling &amp; Hart</title><meta name="description" content="Recent case outcomes across litigation, property, family, immigration, corporate and injury claims at Sterling & Hart."><link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚖️</text></svg>"></head><body>
+<header class="site"><div class="topbar"><div class="wrap"><span>📞 Dhaka +880 2-5566 1200 · London +44 20 7946 0821 · Sun–Thu 9:00–18:00</span><a href="consultation.html">Book a consultation →</a></div></div>
+<div class="wrap nav"><a class="logo" href="index.html"><span class="mark">S&amp;H</span><span style="color:inherit">Sterling <span>&amp; Hart</span><small>Attorneys at Law</small></span></a>
+<nav id="mainNav"><a href="index.html" class="">Home</a><a href="practice.html" class="">Practice Areas</a><a href="attorneys.html" class="">Attorneys</a><a href="results.html" class="active">Results</a><a href="insights.html" class="">Insights</a><a href="about.html" class="">About</a></nav><div class="sp"></div>
+<button class="iconbtn" id="themeBtn" aria-label="Toggle theme">🌙</button>
+<span id="authArea"></span><a class="btn small" href="consultation.html">Book consultation</a>
+<button class="iconbtn burger" id="burger" aria-label="Menu">☰</button></div></header>
+<div class="pagehead"><div class="wrap"><p class="crumb"><a href="index.html">Home</a> / Case Results</p><span class="eyebrow">Sterling &amp; Hart</span><h1>Recent results</h1><p class="sub">A selection of recent outcomes across our practice areas. Every case turns on its own facts — prior results do not guarantee a similar outcome.</p></div></div>
+<section><div class="wrap">
+<div class="toolbar"><div class="row">
+<input type="search" id="q" placeholder="Search results… e.g. deed, insurer, custody">
+<select id="sort" aria-label="Sort"><option value="new">Sort: Newest first</option><option value="old">Sort: Oldest first</option></select>
+</div><div class="chips" id="chips"></div><p class="sub" id="count" style="font-size:.92rem"></p></div>
+<div class="grid3" id="grid"></div>
+<div class="empty" id="empty" style="display:none"><h3>No results match that search</h3><p>Try a different term or clear the practice-area filter.</p></div>
+<div class="notice" style="margin-top:30px">⚖️ <b>Important:</b> the results above are a representative selection, shared with client consent and anonymised where required. They are not a promise or prediction of the outcome of your matter, which depends on its own facts and evidence.</div>
+</div></section>
+<footer class="site"><div class="wrap"><div class="fgrid">
+<div><a class="logo" href="index.html"><span class="mark">S&amp;H</span><span>Sterling <span>&amp; Hart</span><small>Attorneys at Law</small></span></a>
+<p style="margin-top:14px">A full-service law firm advising families, founders and companies from Dhaka, Chattogram and London since 1998 — clear fees, plain language, meticulous preparation.</p>
+<form class="news"><input type="email" placeholder="Email for our monthly legal briefing" aria-label="Email"><button class="btn small" type="submit">Subscribe</button></form></div>
+<div><h4>Practice areas</h4><a href="practice.html?cat=Business">Corporate &amp; commercial</a><a href="practice.html?cat=Personal">Family, property &amp; visas</a><a href="practice.html?cat=Disputes">Litigation &amp; claims</a><a href="fees.html">Fees &amp; estimator</a><a href="results.html">Case results</a></div>
+<div><h4>The firm</h4><a href="about.html">About us</a><a href="attorneys.html">Our attorneys</a><a href="insights.html">Legal insights</a><a href="contact.html">Contact &amp; offices</a><a href="faq.html">FAQ</a></div>
+<div><h4>Client area</h4><a href="dashboard.html">My dashboard</a><a href="consultation.html">Book a consultation</a><a href="login.html">Log in</a><a href="signup.html">Create account</a><a href="forgot.html">Reset password</a></div>
+</div><div class="fbottom"><span>© 2026 Sterling &amp; Hart LLP · Gulshan Avenue, Dhaka · Agrabad, Chattogram · Chancery Lane, London</span><span>Attorney advertising. Prior results do not guarantee a similar outcome.</span></div></div></footer>
+<script src="data.js"></script><script src="app.js"></script>
+<script>
+var area="All";
+var areas=["All"].concat(SH_PRACTICE.map(function(p){return p.id}));
+function render(){
+document.getElementById("chips").innerHTML=areas.map(function(id){
+var label=id==="All"?"All areas":SH.practice(id).name;
+return '<button class="chip'+(id===area?" on":"")+'" data-a="'+id+'">'+label+'</button>'}).join("");
+SH.$$("#chips .chip").forEach(function(b){b.onclick=function(){area=b.dataset.a;render()}});
+var q=document.getElementById("q").value.trim().toLowerCase();
+var list=SH_RESULTS.filter(function(r){return (area==="All"||r.area===area)&&
+(!q||(r.title+" "+r.desc+" "+r.outcome).toLowerCase().indexOf(q)>=0)});
+list.sort(function(a,b){return document.getElementById("sort").value==="new"?b.year-a.year:a.year-b.year});
+document.getElementById("grid").innerHTML=list.map(function(r){var p=SH.practice(r.area),a=SH.attorney(r.attorney);
+return '<article class="card"><div class="body"><span class="pill brass" style="align-self:flex-start">'+(p?p.name:r.area)+' · '+r.year+'</span>'+
+'<h3>'+r.title+'</h3><p style="color:var(--muted);font-size:.95rem">'+r.desc+'</p>'+
+'<div class="cardfoot"><span class="price">'+r.outcome+'</span>'+
+(a?'<a class="btn ghost small" href="attorney.html?id='+a.id+'">'+a.name+'</a>':"")+'</div></div></article>'}).join("");
+document.getElementById("empty").style.display=list.length?"none":"block";
+document.getElementById("count").textContent=list.length+" result"+(list.length===1?"":"s")+" shown"}
+document.getElementById("q").oninput=render;
+document.getElementById("sort").onchange=render;
+render();
+</script></body></html>

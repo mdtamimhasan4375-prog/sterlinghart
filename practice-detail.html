@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Practice Area — Sterling &amp; Hart</title><meta name="description" content="Services, process, fees and lead attorneys for this practice area at Sterling & Hart."><link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚖️</text></svg>"></head><body>
+<header class="site"><div class="topbar"><div class="wrap"><span>📞 Dhaka +880 2-5566 1200 · London +44 20 7946 0821 · Sun–Thu 9:00–18:00</span><a href="consultation.html">Book a consultation →</a></div></div>
+<div class="wrap nav"><a class="logo" href="index.html"><span class="mark">S&amp;H</span><span style="color:inherit">Sterling <span>&amp; Hart</span><small>Attorneys at Law</small></span></a>
+<nav id="mainNav"><a href="index.html" class="">Home</a><a href="practice.html" class="active">Practice Areas</a><a href="attorneys.html" class="">Attorneys</a><a href="results.html" class="">Results</a><a href="insights.html" class="">Insights</a><a href="about.html" class="">About</a></nav><div class="sp"></div>
+<button class="iconbtn" id="themeBtn" aria-label="Toggle theme">🌙</button>
+<span id="authArea"></span><a class="btn small" href="consultation.html">Book consultation</a>
+<button class="iconbtn burger" id="burger" aria-label="Menu">☰</button></div></header>
+<div id="detail"></div>
+<section style="padding-top:0"><div class="wrap"><div class="sec-head"><div><span class="eyebrow">Related areas</span><h2>You may also need</h2></div></div>
+<div class="grid3" id="related"></div></div></section>
+<footer class="site"><div class="wrap"><div class="fgrid">
+<div><a class="logo" href="index.html"><span class="mark">S&amp;H</span><span>Sterling <span>&amp; Hart</span><small>Attorneys at Law</small></span></a>
+<p style="margin-top:14px">A full-service law firm advising families, founders and companies from Dhaka, Chattogram and London since 1998 — clear fees, plain language, meticulous preparation.</p>
+<form class="news"><input type="email" placeholder="Email for our monthly legal briefing" aria-label="Email"><button class="btn small" type="submit">Subscribe</button></form></div>
+<div><h4>Practice areas</h4><a href="practice.html?cat=Business">Corporate &amp; commercial</a><a href="practice.html?cat=Personal">Family, property &amp; visas</a><a href="practice.html?cat=Disputes">Litigation &amp; claims</a><a href="fees.html">Fees &amp; estimator</a><a href="results.html">Case results</a></div>
+<div><h4>The firm</h4><a href="about.html">About us</a><a href="attorneys.html">Our attorneys</a><a href="insights.html">Legal insights</a><a href="contact.html">Contact &amp; offices</a><a href="faq.html">FAQ</a></div>
+<div><h4>Client area</h4><a href="dashboard.html">My dashboard</a><a href="consultation.html">Book a consultation</a><a href="login.html">Log in</a><a href="signup.html">Create account</a><a href="forgot.html">Reset password</a></div>
+</div><div class="fbottom"><span>© 2026 Sterling &amp; Hart LLP · Gulshan Avenue, Dhaka · Agrabad, Chattogram · Chancery Lane, London</span><span>Attorney advertising. Prior results do not guarantee a similar outcome.</span></div></div></footer>
+<script src="data.js"></script><script src="app.js"></script>
+<script>
+var id=new URLSearchParams(location.search).get("id")||"corporate";
+var p=SH.practice(id)||SH_PRACTICE[0];
+document.title=p.name+" — Sterling & Hart";
+var leads=p.lead.map(function(aid){return SH.attorney(aid)}).filter(Boolean);
+document.getElementById("detail").innerHTML=
+'<div class="pagehead"><div class="wrap"><p class="crumb"><a href="index.html">Home</a> / <a href="practice.html">Practice Areas</a> / '+p.name+'</p>'+
+'<span class="eyebrow">'+p.cat+'</span><h1>'+p.name+'</h1><p class="sub">'+p.desc+'</p>'+
+'<div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:24px"><a class="btn" href="consultation.html?practice='+p.id+'">Book a consultation →</a>'+
+'<a class="btn ghost" style="color:#f0e3c4;border-color:#2c4a6e" href="fees.html">See fees & estimator</a></div></div></div>'+
+'<section><div class="wrap split"><img class="round" src="'+p.img+'" alt="'+p.name+'"><div>'+
+'<span class="eyebrow">What we handle</span><h2 style="font-size:2rem;margin:12px 0">Services in '+p.name+'</h2>'+
+'<ul class="checklist">'+p.services.map(function(s){return '<li><span class="tick">✓</span><div>'+s+'</div></li>'}).join("")+'</ul>'+
+'<div style="display:flex;gap:12px;flex-wrap:wrap"><span class="pill brass">⭐ '+p.rating.toFixed(1)+' client rating</span><span class="pill">'+p.matters.toLocaleString()+' matters handled</span><span class="pill">'+SH.money(p.fee)+' '+p.unit+'</span></div>'+
+'</div></div></section>'+
+'<section style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">'+
+'<div class="sec-head"><div><span class="eyebrow">How it works</span><h2>Your matter, step by step</h2></div></div>'+
+'<div class="steps">'+p.process.map(function(s){var parts=s.split(" — ");return '<div class="step"><h3>'+parts[0]+'</h3><p>'+(parts[1]||"Your attorney confirms timing and documents at the consultation.")+'</p></div>'}).join("")+'</div>'+
+'</div></section>'+
+'<section><div class="wrap"><div class="sec-head"><div><span class="eyebrow">Lead attorneys</span><h2>Who will handle your matter</h2></div><a class="btn ghost small" href="attorneys.html?area='+p.id+'">All '+p.name+' attorneys →</a></div>'+
+'<div class="grid2" style="max-width:820px">'+leads.map(SH.attorneyCard).join("")+'</div>'+
+'<div class="notice" style="margin-top:34px">⚖️ <b>Fee promise:</b> you receive a written estimate before any chargeable work begins. Consultation fees (30 min ৳2,500 · 60 min ৳4,500) are credited against your first invoice when you instruct us within 14 days.'+(p.fee===0?' This practice area is <b>no win, no fee</b> — you pay nothing unless we recover compensation.':'')+'</div>'+
+'</div></section>';
+document.getElementById("related").innerHTML=SH_PRACTICE.filter(function(x){return x.cat===p.cat&&x.id!==p.id}).slice(0,3).map(SH.practiceCard).join("")||
+SH_PRACTICE.filter(function(x){return x.id!==p.id}).slice(0,3).map(SH.practiceCard).join("");
+SH.bindSave(document);SH.refreshChrome();
+</script></body></html>
